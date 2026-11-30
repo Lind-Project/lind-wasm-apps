@@ -1,0 +1,32 @@
+# Only the code needed to run the benchmark suites is tracked here.
+# Results belong in Lind-Project/lind-data; builds and archives stay local.
+/*
+!/.gitignore
+!/README.md
+!/scripts/
+!/tests/
+!/polybench/
+!/thp-tlb/
+!/asyncify-epoch/
+!/grates/
+
+# PolyBench: keep sources and runners, not results or saved runtimes
+/polybench/output*/
+/polybench/results/
+/polybench/history/
+/polybench/lind-build-saved/
+/polybench/*.tar.gz
+
+# Suite outputs
+/thp-tlb/output/
+/asyncify-epoch/output/
+
+# Grates: keep the entry point, method README, scripts and configs
+/grates/main-baseline/
+/grates/issue-1417/*
+!/grates/issue-1417/README.md
+!/grates/issue-1417/scripts/
+!/grates/issue-1417/configs/
+
+__pycache__/
+*.pyc
