@@ -24,6 +24,7 @@ grate_setup "$@"
 # flags and bin/bash.
 LIND_RUN=(lind_run --enable-fpcast
     --env PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.
+    --env HOME=/
     "${GRATE_CMD[@]}")
 
 # ─────────────────────────────────────────────────────────────
@@ -109,9 +110,8 @@ assert() {
     # Evaluate the command
     local actual
     actual=$(timeout ${TIMEOUT_SECS}s "${LIND_RUN[@]}" bin/bash  "$testfile" 2>/dev/null)
-    echo "--------- Test run Completed -------"
-
     exit_code=$?
+    echo "--------- Test run Completed -------"
 
     TOTAL=$((TOTAL + 1))
     
@@ -289,7 +289,7 @@ assert "stdout to file"        "hello"   "echo hello > $TMPFILE; cat $TMPFILE"
 assert "append >>"             "line1
 line2" \
     "echo line1 > $TMPFILE; echo line2 >> $TMPFILE; cat $TMPFILE"
-assert "stderr to file"        "err"     "echo err >&2 2>$TMPFILE; cat $TMPFILE"
+assert "stderr to file"        "err"     "echo err 2>$TMPFILE >&2; cat $TMPFILE"
 assert "stdin from file"       "hello"   "echo hello > $TMPFILE; read l < $TMPFILE; echo \$l"
 assert "heredoc"               "hello world" $'cat <<EOF\nhello world\nEOF'
 assert "heredoc var expansion" "hello bash"  $'name=bash; cat <<EOF\nhello $name\nEOF'
